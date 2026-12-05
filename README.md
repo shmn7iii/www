@@ -11,9 +11,6 @@ npm run check   # astro check
 npm run build   # dist/ に出力
 ```
 
-右下の 2 つのキャラクター（黄色 = shmn7iii、緑 = sttnbnb）を押すと、ページ内でプロフィールが切り替わります。
-文面とリンクは `src/data/profiles.ts` にまとめています。
-
 ## デプロイ
 
 Cloudflare の Git 連携（Workers Builds）で、`main` への push をデプロイします。設定はダッシュボードで行います。
