@@ -42,7 +42,7 @@ export const profiles: Profile[] = [
       { label: "GitHub", href: "https://github.com/shmn7iii", icon: faGithub },
       { label: "X", href: "https://x.com/shmn7iii", icon: faXTwitter },
       { label: "Instagram", href: "https://www.instagram.com/shmn7iii/", icon: faInstagram },
-      { label: "Kakioki (Tech blog)", href: "https://blog.shmn7iii.ink/", icon: faGlobe },
+      { label: "Kakioki (Tech blog)", href: "https://kakioki.shmn7iii.ink/", icon: faGlobe },
     ],
   },
   {
