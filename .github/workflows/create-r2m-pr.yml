@@ -1,0 +1,44 @@
+name: Create r2m PR
+
+on:
+  push:
+    branches: [release]
+  workflow_dispatch:
+
+concurrency:
+  group: create-r2m-pr
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  create-r2m-pr:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create or update r2m PR
+        run: |
+          compare=$(gh api "repos/$GH_REPO/compare/main...release")
+          ahead_by=$(jq -r '.ahead_by' <<< "$compare")
+          if [ "$ahead_by" -eq 0 ]; then
+            echo "release に main へ未反映のコミットがないためスキップします"
+            exit 0
+          fi
+
+          # release に入った PR のマージコミットから PR 番号を拾う
+          pr_list=$(jq -r '.commits[].commit.message | select(startswith("Merge pull request #")) | "- " + (split(" ")[3])' <<< "$compare")
+          body=""
+          if [ -n "$pr_list" ]; then
+            body=$(printf '## PRs\n\n%s\n' "$pr_list")
+          fi
+
+          pr_number=$(gh api "repos/$GH_REPO/pulls?state=open&base=main&head=${GITHUB_REPOSITORY_OWNER}:release" --jq '.[0].number // empty')
+          if [ -n "$pr_number" ]; then
+            gh api -X PATCH "repos/$GH_REPO/pulls/$pr_number" -f body="$body" --jq '"Updated: " + .html_url'
+          else
+            gh api "repos/$GH_REPO/pulls" -f title="r2m" -f head="release" -f base="main" -f body="$body" --jq '"Created: " + .html_url'
+          fi
