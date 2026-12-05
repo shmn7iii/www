@@ -8,7 +8,7 @@ const positions: Record<ProfileId, string> = {
 };
 
 const motion = "transition duration-300 ease-[cubic-bezier(0.4,0.4,0,1)] motion-reduce:transition-none";
-const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8px]";
+const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8px] group-data-[sunk=true]:-translate-y-[8px]";
 ---
 
 {
@@ -20,19 +20,20 @@ const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8
         data-character={profile.id}
         aria-label={profile.characterLabel}
         aria-pressed={active ? "true" : "false"}
+        data-sunk="false"
         class:list={[
           "group fixed bottom-[-28px] z-[2] h-[100px] w-[100px] cursor-pointer rounded-full",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2d2d2d]",
           positions[profile.id],
         ]}
       >
-        {/* ホバーで本体が沈み、目が上を向き、名前を喋る（旧 www.shmn7iii.ink の動きを再現） */}
+        {/* ホバー・クリック後は本体が沈み、目が上を向き、名前を喋る（旧 www.shmn7iii.ink の動きを再現） */}
         <span
           style={{ backgroundColor: profile.color }}
           class:list={[
             "absolute inset-0 rounded-full border border-[rgb(45,45,45,0.2)]",
             motion,
-            "group-hover:translate-y-[14px] group-focus-visible:translate-y-[14px]",
+            "group-hover:translate-y-[14px] group-focus-visible:translate-y-[14px] group-data-[sunk=true]:translate-y-[14px]",
           ]}
         >
           <span
@@ -40,7 +41,7 @@ const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8
             class:list={[
               "absolute top-[25px] right-[2px] left-[2px] text-center font-josefinsans text-[14px] leading-[1.4] tracking-[0.05em] text-transparent",
               motion,
-              "group-hover:-translate-y-[48px] group-hover:text-[#333] group-focus-visible:-translate-y-[48px] group-focus-visible:text-[#333]",
+              "group-hover:-translate-y-[48px] group-hover:text-[#333] group-focus-visible:-translate-y-[48px] group-focus-visible:text-[#333] group-data-[sunk=true]:-translate-y-[48px] group-data-[sunk=true]:text-[#333]",
             ]}
           >
             {`\\ ${profile.id} /`}
@@ -60,6 +61,8 @@ const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8
   function setProfile(id: string) {
     characters.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.character === id));
+      // クリックしたキャラだけ沈んだまま止める（初期状態はどちらも沈まない）
+      button.dataset.sunk = String(button.dataset.character === id);
     });
 
     document.querySelectorAll<HTMLElement>("[data-for]").forEach((el) => {
