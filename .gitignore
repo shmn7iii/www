@@ -1,11 +1,18 @@
-# dotenv environment variable files
-.env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+# build output
+dist/
+.astro/
 
-# Fresh build directory
-_fresh/
-# npm dependencies
+# dependencies
 node_modules/
+
+# environment variables
+.env
+.env.*
+!.env.example
+
+# wrangler
+.wrangler/
+.dev.vars*
+
+# macOS
+.DS_Store

@@ -1,0 +1,83 @@
+---
+import { DEFAULT_PROFILE, profiles, type ProfileId } from "../data/profiles";
+
+// 右端からの位置（旧 www.shmn7iii.ink の配置を踏襲）
+const positions: Record<ProfileId, string> = {
+  shmn7iii: "right-[-8px]",
+  sttnbnb: "right-[74px] max-[540px]:right-[72px]",
+};
+
+const motion = "transition duration-300 ease-[cubic-bezier(0.4,0.4,0,1)] motion-reduce:transition-none";
+const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8px]";
+---
+
+{
+  profiles.map((profile) => {
+    const active = profile.id === DEFAULT_PROFILE;
+    return (
+      <button
+        type="button"
+        data-character={profile.id}
+        aria-label={profile.characterLabel}
+        aria-pressed={active ? "true" : "false"}
+        class:list={[
+          "group fixed bottom-[-28px] z-[2] h-[100px] w-[100px] cursor-pointer rounded-full",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2d2d2d]",
+          positions[profile.id],
+        ]}
+      >
+        {/* ホバーで本体が沈み、目が上を向き、名前を喋る（旧 www.shmn7iii.ink の動きを再現） */}
+        <span
+          style={{ backgroundColor: profile.color }}
+          class:list={[
+            "absolute inset-0 rounded-full border border-[rgb(45,45,45,0.2)]",
+            motion,
+            "group-hover:translate-y-[14px] group-focus-visible:translate-y-[14px]",
+          ]}
+        >
+          <span
+            aria-hidden="true"
+            class:list={[
+              "absolute top-[25px] right-[2px] left-[2px] text-center font-josefinsans text-[14px] leading-[1.4] tracking-[0.05em] text-transparent",
+              motion,
+              "group-hover:-translate-y-[48px] group-hover:text-[#333] group-focus-visible:-translate-y-[48px] group-focus-visible:text-[#333]",
+            ]}
+          >
+            {`\\ ${profile.id} /`}
+          </span>
+          <span class:list={["absolute top-[25px] left-[27px] h-[5px] w-[4px] rounded-full bg-black max-[540px]:top-[23px] max-[540px]:left-[25px]", motion, eyes]} />
+          <span class:list={["absolute top-[25px] left-[43px] h-[5px] w-[4px] rounded-full bg-black max-[540px]:top-[23px] max-[540px]:left-[40px]", motion, eyes]} />
+        </span>
+      </button>
+    );
+  })
+}
+
+<script>
+  // ページ内の表示だけを切り替える（URL・遷移・保存はしない）
+  const characters = document.querySelectorAll<HTMLButtonElement>("[data-character]");
+
+  function setProfile(id: string) {
+    characters.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.character === id));
+    });
+
+    document.querySelectorAll<HTMLElement>("[data-for]").forEach((el) => {
+      const show = el.dataset.for === id;
+      if (show && el.hidden) {
+        el.hidden = false;
+        el.classList.remove("is-entering");
+        void el.offsetWidth;
+        el.classList.add("is-entering");
+      } else if (!show) {
+        el.hidden = true;
+      }
+    });
+  }
+
+  characters.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.character) setProfile(button.dataset.character);
+    });
+  });
+</script>
