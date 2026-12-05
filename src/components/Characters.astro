@@ -21,8 +21,9 @@ const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8
         aria-label={profile.characterLabel}
         aria-pressed={active ? "true" : "false"}
         data-sunk="false"
+        data-front={active ? "true" : "false"}
         class:list={[
-          "group fixed bottom-[-28px] z-[2] h-[100px] w-[100px] cursor-pointer rounded-full",
+          "group fixed bottom-[-28px] z-[2] aria-pressed:z-[3] hover:z-[4] focus-visible:z-[4] h-[100px] w-[100px] cursor-pointer rounded-full",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2d2d2d]",
           positions[profile.id],
         ]}
@@ -58,11 +59,21 @@ const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8
   // ページ内の表示だけを切り替える（URL・遷移・保存はしない）
   const characters = document.querySelectorAll<HTMLButtonElement>("[data-character]");
 
+  const wasPressed = (button: HTMLElement) => button.dataset.front === "true";
+
   function setProfile(id: string) {
     characters.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.character === id));
+      const next = button.dataset.character === id;
       // クリックしたキャラだけ沈んだまま止める（初期状態はどちらも沈まない）
       button.dataset.sunk = String(button.dataset.character === id);
+      // 手前に来るキャラはフェードで入れ替える
+      if (button.dataset.character === id && !wasPressed(button)) {
+        button.classList.remove("is-front");
+        void button.offsetWidth;
+        button.classList.add("is-front");
+      }
+      button.setAttribute("aria-pressed", String(next));
+      button.dataset.front = String(next);
     });
 
     document.querySelectorAll<HTMLElement>("[data-for]").forEach((el) => {
