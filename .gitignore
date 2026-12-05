@@ -15,11 +15,10 @@ node_modules/
 .dev.vars*
 
 # terraform
-infra/.terraform/
-infra/*.tfstate
-infra/*.tfstate.*
-infra/terraform.tfvars
-infra/.terraform.lock.hcl.bak
+terraform/cloudflare/.terraform/
+terraform/cloudflare/terraform.tfstate
+terraform/cloudflare/terraform.tfstate.*
+terraform/cloudflare/terraform.tfvars
 
 # macOS
 .DS_Store

@@ -1,11 +1,11 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "www-shmn7iii-ink",
   "compatibility_date": "2026-12-01",
+  "preview_urls": false,
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
   },
-  // カスタムドメインは Terraform（infra/）で管理する
-  "workers_dev": false
 }

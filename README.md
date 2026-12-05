@@ -1,6 +1,6 @@
 # www.shmn7iii.ink
 
-Astro + Tailwind CSS v4 の静的サイトです。Cloudflare Workers（Static Assets）にデプロイします。
+Astro + Tailwind CSS v4 の静的サイトです。Cloudflare Workers（Static Assets）で配信します。
 
 ## 開発
 
@@ -16,20 +16,29 @@ npm run build   # dist/ に出力
 
 ## デプロイ
 
-`main` への push で GitHub Actions（`.github/workflows/deploy.yml`）が `wrangler deploy` します。
-リポジトリの Secrets に次の 2 つが必要です。
+Cloudflare の Git 連携（Workers Builds）で、`main` への push をデプロイします。設定はダッシュボードで行います。
 
-- `CLOUDFLARE_API_TOKEN`（Workers Scripts: Edit）
-- `CLOUDFLARE_ACCOUNT_ID`
+- Worker 名: `www-shmn7iii-ink`（`wrangler.jsonc` の `name` と一致させる）
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+GitHub Actions（`.github/workflows/ci.yml`）は型チェックとビルドだけを行います。
 
 ## インフラ
 
-カスタムドメイン（`www.shmn7iii.ink`）は `infra/` の Terraform（cloudflare/cloudflare v5）で管理します。
+`terraform/cloudflare/` の Terraform でカスタムドメイン（`www.shmn7iii.ink`）だけを管理します。Worker 本体は Workers Builds 側です。
+
+state 管理・plan/apply は Terraform Cloud で行います。
+
+- **Organization**: `shmn7iii`
+- **Project**: `www-shmn7iii-ink`
+- **Workspace**: `www-shmn7iii-ink-cloudflare`
+
+変数（API トークン等）は Workspace の Variables に設定します（`variables.tf` を参照）。
 
 ```sh
-cd infra
-cp terraform.tfvars.example terraform.tfvars
-export CLOUDFLARE_API_TOKEN=...
+terraform login   # 初回のみ
+cd terraform/cloudflare
 terraform init
-terraform apply
+terraform plan
 ```
