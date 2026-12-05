@@ -2,6 +2,7 @@
 
 @theme {
   --font-josefinsans: "Josefin Sans", sans-serif;
+  --font-cutive: "Cutive Mono", monospace;
 }
 
 /* プロフィール切り替え時のフェード（prefers-reduced-motion では無効） */

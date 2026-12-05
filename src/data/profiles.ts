@@ -1,8 +1,13 @@
+import type { IconDefinition } from "@fortawesome/fontawesome-common-types";
+import { faGithub, faInstagram, faXTwitter } from "@fortawesome/free-brands-svg-icons";
+import { faGlobe } from "@fortawesome/free-solid-svg-icons";
+
 export type ProfileId = "shmn7iii" | "sttnbnb";
 
 export type Link = {
   label: string;
   href: string;
+  icon: IconDefinition;
 };
 
 export type Profile = {
@@ -12,12 +17,12 @@ export type Profile = {
   /** キャラクターボタンの aria-label */
   characterLabel: string;
   title: string;
+  /** タイトル下の顔文字 */
+  greeting: string;
   /** 本文の段落 */
   paragraphs: string[];
-  /** 本文の「Links」 */
+  /** 本文の「Links」（空なら見出しごと出さない） */
   links: Link[];
-  /** フッター右側のリンク */
-  footerLinks: Link[];
 };
 
 export const DEFAULT_PROFILE: ProfileId = "shmn7iii";
@@ -28,34 +33,25 @@ export const profiles: Profile[] = [
     color: "#f7d943",
     characterLabel: "shmn7iii のプロフィールを表示",
     title: "Shimamura Hayato",
+    greeting: ":)",
     paragraphs: [
-      "I am a software engineer in Fukuoka, Japan. Currently, I'm working at a FinTech company and developing a payment service with Ruby on Rails.",
-      "I learned computer science at Kindai University and did research on blockchain, especially Bitcoin and stablecoin.",
-      "Syumi de kamera yattari suruyo.",
+      "I am a software engineer in Fukuoka. Currently, I'm developing payment services with Ruby on Rails at a FinTech company.",
+      "I studied Computer Science at Kindai University and dived into blockchain, especially Bitcoin and Stablecoins.",
     ],
     links: [
-      { label: "Kaikioki (Tech blog)", href: "https://blog.shmn7iii.ink/" },
-      { label: "Honjitsu (Daily blog)", href: "https://honjitsu.shmn7iii.ink/" },
-    ],
-    footerLinks: [
-      { label: "X", href: "https://x.com/shmn7iii" },
-      { label: "Instagram", href: "https://www.instagram.com/shmn7iii/" },
-      { label: "GitHub", href: "https://github.com/shmn7iii" },
+      { label: "GitHub", href: "https://github.com/shmn7iii", icon: faGithub },
+      { label: "X", href: "https://x.com/shmn7iii", icon: faXTwitter },
+      { label: "Instagram", href: "https://www.instagram.com/shmn7iii/", icon: faInstagram },
+      { label: "Kakioki (Tech blog)", href: "https://blog.shmn7iii.ink/", icon: faGlobe },
     ],
   },
   {
     id: "sttnbnb",
     color: "#d4ddd7",
     characterLabel: "sttnbnb のプロフィールを表示",
-    // TODO(placeholder): sttnbnb の文面をいただいたら差し替える
     title: "sttnbnb",
-    paragraphs: [
-      "[PLACEHOLDER] sttnbnb の紹介文が入ります。",
-    ],
+    greeting: ":D",
+    paragraphs: ["Satetsu nebaneba.", "Yo wo shinobu kari no sugata."],
     links: [],
-    // TODO(placeholder): GitHub 以外のリンクをいただいたら差し替える
-    footerLinks: [
-      { label: "GitHub", href: "https://github.com/sttnbnb" },
-    ],
   },
 ];

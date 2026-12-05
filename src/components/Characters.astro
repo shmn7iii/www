@@ -1,10 +1,10 @@
 ---
 import { DEFAULT_PROFILE, profiles, type ProfileId } from "../data/profiles";
 
-// 右端からの位置（従来の配置を踏襲）
+// 右端からの位置（旧 www.shmn7iii.ink の配置を踏襲）
 const positions: Record<ProfileId, string> = {
-  shmn7iii: "right-[-10px]",
-  sttnbnb: "right-[72px]",
+  shmn7iii: "right-[-8px]",
+  sttnbnb: "right-[74px] max-[540px]:right-[72px]",
 };
 
 const motion = "transition duration-300 ease-[cubic-bezier(0.4,0.4,0,1)] motion-reduce:transition-none";
@@ -21,7 +21,7 @@ const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8
         aria-label={profile.characterLabel}
         aria-pressed={active ? "true" : "false"}
         class:list={[
-          "group fixed bottom-[-28px] h-[100px] w-[100px] cursor-pointer rounded-full",
+          "group fixed bottom-[-28px] z-[2] h-[100px] w-[100px] cursor-pointer rounded-full",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2d2d2d]",
           positions[profile.id],
         ]}
@@ -45,8 +45,8 @@ const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8
           >
             {`\\ ${profile.id} /`}
           </span>
-          <span class:list={["absolute top-[25px] left-[27px] h-[5px] w-[4px] rounded-full bg-black", motion, eyes]} />
-          <span class:list={["absolute top-[25px] left-[45px] h-[5px] w-[4px] rounded-full bg-black", motion, eyes]} />
+          <span class:list={["absolute top-[25px] left-[27px] h-[5px] w-[4px] rounded-full bg-black max-[540px]:top-[23px] max-[540px]:left-[25px]", motion, eyes]} />
+          <span class:list={["absolute top-[25px] left-[43px] h-[5px] w-[4px] rounded-full bg-black max-[540px]:top-[23px] max-[540px]:left-[40px]", motion, eyes]} />
         </span>
       </button>
     );

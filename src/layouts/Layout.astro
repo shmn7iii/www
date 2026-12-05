@@ -39,16 +39,18 @@ const ogpImage = new URL("/ogp.png", Astro.site).href;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#e3ded2]">
-    <div class="justify-center pt-32 pb-32 md:flex md:pt-64">
+  <body class="bg-[#e3ded2] antialiased">
+    <div class="flex flex-col pt-16 pb-32 min-[841px]:flex-row min-[841px]:justify-center min-[841px]:pt-64">
       <Sidebar />
 
       <main class="px-10">
-        <slot />
+        <div class="w-[618px] max-w-full pt-2">
+          <slot />
+        </div>
         <Footer />
       </main>
     </div>
