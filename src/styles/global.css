@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
-@theme {
-  --font-josefinsans: "Josefin Sans", sans-serif;
-  --font-cutive: "Cutive Mono", monospace;
+/* --font-josefinsans / --font-cutive は astro.config.mjs の fonts で定義（セルフホスト） */
+@theme inline {
+  --font-josefinsans: var(--font-josefinsans);
+  --font-cutive: var(--font-cutive);
 }
 
 /* プロフィール切り替え時のフェード（prefers-reduced-motion では無効） */
