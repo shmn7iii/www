@@ -22,7 +22,7 @@ const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8
         aria-pressed={active ? "true" : "false"}
         data-sunk="false"
         class:list={[
-          "group fixed bottom-[-28px] z-[2] h-[100px] w-[100px] cursor-pointer rounded-full",
+          "group fixed bottom-[-28px] z-[2] aria-pressed:z-[3] hover:z-[4] focus-visible:z-[4] h-[100px] w-[100px] cursor-pointer rounded-full",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2d2d2d]",
           positions[profile.id],
         ]}
@@ -60,9 +60,9 @@ const eyes = "group-hover:-translate-y-[8px] group-focus-visible:-translate-y-[8
 
   function setProfile(id: string) {
     characters.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.character === id));
       // クリックしたキャラだけ沈んだまま止める（初期状態はどちらも沈まない）
       button.dataset.sunk = String(button.dataset.character === id);
+      button.setAttribute("aria-pressed", String(button.dataset.character === id));
     });
 
     document.querySelectorAll<HTMLElement>("[data-for]").forEach((el) => {
