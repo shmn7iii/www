@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-josefinsans: "Josefin Sans", sans-serif;
+  --font-cutive: "Cutive Mono", monospace;
+}
+
+/* プロフィール切り替え時のフェード（prefers-reduced-motion では無効） */
+@keyframes profile-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-for].is-entering {
+    animation: profile-fade-in 150ms ease-out;
+  }
+}
+
+/*
+ * 本文の太さ。Cutive Mono は Regular しかなく、font-bold だと合成太字で太すぎるため、
+ * Regular に細い輪郭を足して「少しだけ太い」くらいにしている。値を上げると太くなる。
+ */
+@utility font-body {
+  font-weight: 400;
+  -webkit-text-stroke: 0.3px currentColor;
+}
