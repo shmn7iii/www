@@ -14,11 +14,5 @@ node_modules/
 .wrangler/
 .dev.vars*
 
-# terraform
-terraform/cloudflare/.terraform/
-terraform/cloudflare/terraform.tfstate
-terraform/cloudflare/terraform.tfstate.*
-terraform/cloudflare/terraform.tfvars
-
 # macOS
 .DS_Store

@@ -26,19 +26,4 @@ GitHub Actions（`.github/workflows/ci.yml`）は型チェックとビルドだ�
 
 ## インフラ
 
-`terraform/cloudflare/` の Terraform でカスタムドメイン（`www.shmn7iii.ink`）だけを管理します。Worker 本体は Workers Builds 側です。
-
-state 管理・plan/apply は Terraform Cloud で行います。
-
-- **Organization**: `shmn7iii`
-- **Project**: `www-shmn7iii-ink`
-- **Workspace**: `www-shmn7iii-ink-cloudflare`
-
-変数（API トークン等）は Workspace の Variables に設定します（`variables.tf` を参照）。
-
-```sh
-terraform login   # 初回のみ
-cd terraform/cloudflare
-terraform init
-terraform plan
-```
+カスタムドメイン（`www.shmn7iii.ink`）は [shmn7iii/outinet](https://github.com/shmn7iii/outinet) の `terraform/cloudflare/workers.tf` で管理しています。Worker 本体は Workers Builds 側です。
