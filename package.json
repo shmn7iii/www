@@ -15,7 +15,7 @@
   "dependencies": {
     "@fortawesome/fontawesome-common-types": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "tailwindcss": "^4.3.5",
