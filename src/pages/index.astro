@@ -1,0 +1,33 @@
+---
+import Title from "../components/Title.astro";
+import { DEFAULT_PROFILE, profiles } from "../data/profiles";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  {
+    profiles.map((profile) => (
+      <section data-for={profile.id} hidden={profile.id !== DEFAULT_PROFILE}>
+        <Title str={profile.title} />
+
+        <div class="grid max-w-[618px] gap-2 font-mono text-base font-thin text-wrap text-[#2d2d2d] md:w-[618px]">
+          <br />
+          {profile.paragraphs.map((p) => <p>{p}</p>)}
+          {profile.links.length > 0 && (
+            <>
+              <br />
+              <p>Links</p>
+              {profile.links.map((link) => (
+                <p class="underline underline-offset-4">
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                </p>
+              ))}
+            </>
+          )}
+        </div>
+      </section>
+    ))
+  }
+</Layout>

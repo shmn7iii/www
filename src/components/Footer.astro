@@ -1,0 +1,27 @@
+---
+import { DEFAULT_PROFILE, profiles } from "../data/profiles";
+---
+
+<footer
+  class="mt-24 mb-8 flex content-center justify-between font-mono text-sm font-thin text-[#797979]"
+>
+  <p>© 2025 shmn7iii.ink</p>
+  {
+    profiles.map((profile) => (
+      <div
+        class="flex gap-1"
+        data-for={profile.id}
+        hidden={profile.id !== DEFAULT_PROFILE}
+      >
+        {profile.footerLinks.map((link, i) => (
+          <>
+            {i > 0 && <p>・</p>}
+            <a href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          </>
+        ))}
+      </div>
+    ))
+  }
+</footer>

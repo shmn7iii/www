@@ -1,0 +1,70 @@
+---
+import { DEFAULT_PROFILE, profiles, type ProfileId } from "../data/profiles";
+
+// 右端からの位置（従来の配置を踏襲）
+const positions: Record<ProfileId, string> = {
+  shmn7iii: "right-[-10px]",
+  sttnbnb: "right-[72px]",
+};
+---
+
+{
+  profiles.map((profile) => {
+    const active = profile.id === DEFAULT_PROFILE;
+    return (
+      <button
+        type="button"
+        data-character={profile.id}
+        aria-label={profile.characterLabel}
+        aria-pressed={active ? "true" : "false"}
+        style={{ backgroundColor: profile.color }}
+        class:list={[
+          "fixed bottom-[-28px] h-[100px] w-[100px] cursor-pointer rounded-full border border-[rgb(45,45,45,0.2)]",
+          "transition duration-150 ease-in-out hover:translate-y-[5px] aria-pressed:-translate-y-[6px] aria-pressed:hover:-translate-y-[6px]",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2d2d2d]",
+          positions[profile.id],
+        ]}
+      >
+        <span class="absolute top-[25px] left-[27px] h-[5px] w-[4px] rounded-full bg-black" />
+        <span class="absolute top-[25px] left-[45px] h-[5px] w-[4px] rounded-full bg-black" />
+      </button>
+    );
+  })
+}
+
+<script>
+  // ページ内の表示だけを切り替える（URL・遷移・保存はしない）
+  const characters = document.querySelectorAll<HTMLButtonElement>("[data-character]");
+
+  function setProfile(id: string) {
+    characters.forEach((button) => {
+      const active = button.dataset.character === id;
+      if (active && button.getAttribute("aria-pressed") === "true") return;
+      button.setAttribute("aria-pressed", String(active));
+      if (active) {
+        button.classList.remove("is-hopping");
+        void button.offsetWidth; // アニメーションを再生し直す
+        button.classList.add("is-hopping");
+      }
+    });
+
+    document.querySelectorAll<HTMLElement>("[data-for]").forEach((el) => {
+      const show = el.dataset.for === id;
+      if (show && el.hidden) {
+        el.hidden = false;
+        el.classList.remove("is-entering");
+        void el.offsetWidth;
+        el.classList.add("is-entering");
+      } else if (!show) {
+        el.hidden = true;
+      }
+    });
+  }
+
+  characters.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.character) setProfile(button.dataset.character);
+    });
+    button.addEventListener("animationend", () => button.classList.remove("is-hopping"));
+  });
+</script>

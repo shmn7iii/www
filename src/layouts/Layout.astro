@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+import Characters from "../components/Characters.astro";
+import Footer from "../components/Footer.astro";
+import Sidebar from "../components/Sidebar.astro";
+
+type Props = {
+  title?: string;
+};
+
+const siteTitle = "www.shmn7iii.ink";
+const description = "A portfolio site.";
+const { title = siteTitle } = Astro.props;
+const url = Astro.site?.href ?? "/";
+const ogpImage = new URL("/ogp.png", Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={siteTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={siteTitle} />
+    <meta property="og:image" content={ogpImage} />
+
+    <meta name="twitter:title" content={siteTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogpImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#e3ded2]">
+    <div class="justify-center pt-32 pb-32 md:flex md:pt-64">
+      <Sidebar />
+
+      <main class="px-10">
+        <slot />
+        <Footer />
+      </main>
+    </div>
+
+    <Characters />
+  </body>
+</html>
