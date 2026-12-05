@@ -20,7 +20,7 @@ export default defineConfig({
       provider: fontProviders.google(),
       name: "Josefin Sans",
       cssVariable: "--font-josefinsans",
-      weights: [900],
+      weights: [700],
       styles: ["normal"],
       subsets: ["latin"],
       fallbacks: ["sans-serif"],
