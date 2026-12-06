@@ -1,5 +1,5 @@
 import type { IconDefinition } from "@fortawesome/fontawesome-common-types";
-import { faGithub, faInstagram, faXTwitter } from "@fortawesome/free-brands-svg-icons";
+import { faGithub, faInstagram, faLinkedin, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import { faGlobe } from "@fortawesome/free-solid-svg-icons";
 
 export type ProfileId = "shmn7iii" | "sttnbnb";
@@ -42,6 +42,7 @@ export const profiles: Profile[] = [
       { label: "GitHub", href: "https://github.com/shmn7iii", icon: faGithub },
       { label: "X", href: "https://x.com/shmn7iii", icon: faXTwitter },
       { label: "Instagram", href: "https://www.instagram.com/shmn7iii/", icon: faInstagram },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/shmn7iii/", icon: faLinkedin },
       { label: "Kakioki (Tech blog)", href: "https://kakioki.shmn7iii.ink/", icon: faGlobe },
     ],
   },
